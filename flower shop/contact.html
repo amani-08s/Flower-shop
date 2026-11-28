@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom & Blossom - Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">Bloom & Blossom</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="flowers.html">Flowers</a>
+      <a href="bouquets.html">Bouquets</a>
+      <a href="plants.html">Plants</a>
+      <a href="weddings.html">Weddings</a>
+      <a href="about.html">About</a>
+      <a class="active" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+<main>
+  <section class="page-title">
+    <h1>Contact us</h1>
+    <p>Write to us for orders, weddings or any question.</p>
+  </section>
+
+  <section class="contact">
+    <form id="contact-form">
+      <div>
+        <label for="name">Your name</label>
+        <input id="name" type="text" required>
+      </div>
+      <div>
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" required>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" required></textarea>
+      </div>
+      <button class="btn" type="submit">Send message</button>
+      <p id="form-message" role="status"></p>
+    </form>
+
+    <div class="info">
+      <h3>Visit us</h3>
+      <p>Batna, Algeria<br>Main street, number 12</p>
+      <h3>Call us</h3>
+      <p>0555 00 00 00</p>
+      <h3>Opening hours</h3>
+      <p>Saturday to Thursday: 8:00 to 19:00<br>Friday: 14:00 to 19:00</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value;
+    document.getElementById('form-message').textContent = 'Thank you ' + name + ', we will reply soon.';
+    this.reset();
+  });
+</script>
+
+  <footer>
+    <p>© 2026 Bloom & Blossom · 0555 00 00 00</p>
+  </footer>
+
+</body>
+</html>

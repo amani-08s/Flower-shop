@@ -1,0 +1,236 @@
+/* 1. COLORS AND FONTS  */
+:root {
+  --white: #FFFFFF;
+  --cream: #FBF6EF;
+  --beige: #F3E9DC;
+  --pink-light: #F9DDE5;
+  --pink: #E58AA5;
+  --pink-dark: #B84A6C;   /* buttons and prices */
+  --text: #4A2C35;        /* dark brown-plum for text */
+  --text-soft: #6B4A53;
+  --title-font: 'Playfair Display', Georgia, serif;
+  --body-font: 'Nunito Sans', Arial, sans-serif;
+}
+
+/*  2. BASICS  */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body-font);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--title-font); font-weight: 500; line-height: 1.2; }
+h2 { font-size: 2rem; margin-bottom: 20px; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* 3. HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  background: var(--white);
+  border-bottom: 1px solid var(--beige);
+}
+.logo {
+  font-family: var(--title-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { text-decoration: none; font-weight: 600; }
+nav a:hover { color: var(--pink-dark); }
+
+/*  4. BUTTON  */
+.btn {
+  display: inline-block;
+  background: var(--pink-dark);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn:hover { background: #9A3A58; }
+
+/* 5. HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 60px 5%;
+  background: var(--beige);
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 16px; }
+.hero p { font-size: 1.1rem; color: var(--text-soft); max-width: 36ch; margin-bottom: 24px; }
+.hero img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/*  6. CATEGORIES  */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 60px 5%;
+}
+.cat {
+  background: var(--cream);
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.cat:hover { transform: translateY(-4px); }
+.cat img { width: 100%; height: 200px; object-fit: cover; }
+.cat span {
+  display: block;
+  padding: 16px;
+  font-family: var(--title-font);
+  font-size: 1.3rem;
+}
+
+/* 7. PRODUCT CARDS (also used on Flowers, Bouquets, Plants)  */
+.featured { padding: 0 5% 60px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 16px;
+}
+.card img { width: 100%; height: 220px; object-fit: cover; }
+.card h3 { font-size: 1.2rem; padding: 14px 16px 4px; }
+.card p { padding: 0 16px; color: var(--text-soft); }
+.card .price { color: var(--pink-dark); font-weight: 700; }
+
+/*  8. ABOUT STRIP  */
+.about-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 60px 5%;
+  background: var(--beige);
+}
+.about-strip p { color: var(--text-soft); max-width: 44ch; }
+.about-strip h3 { margin-bottom: 8px; }
+
+/* 9. FOOTER  */
+footer {
+  background: var(--text);
+  color: var(--beige);
+  text-align: center;
+  padding: 24px 5%;
+}
+
+/* 10. PHONE SCREEN  */
+@media (max-width: 760px) {
+  header { flex-direction: column; gap: 10px; }
+  nav { justify-content: center; gap: 14px; }
+  .hero, .about-strip { grid-template-columns: 1fr; }
+  .hero img { height: 240px; }
+  .categories { grid-template-columns: 1fr; }
+}
+
+/* PAGE TITLE (top of Flowers, Bouquets, Plants pages) */
+.page-title {
+  background: var(--beige);
+  text-align: center;
+  padding: 50px 5%;
+}
+.page-title h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px; }
+.page-title p { color: var(--text-soft); }
+
+.shop { padding: 50px 5% 70px; }
+
+/* current page link in the menu */
+nav a.active { color: var(--pink-dark); border-bottom: 2px solid var(--pink-dark); }
+
+/* WEDDINGS  */
+.wedding-banner { padding: 50px 5% 0; }
+.wedding-banner img { width: 100%; height: 320px; object-fit: cover; border-radius: 24px; }
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 50px 5% 20px;
+}
+.package {
+  background: var(--cream);
+  border: 2px solid var(--beige);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.package.best { border-color: var(--pink); background: var(--pink-light); }
+.package h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.package .price { font-size: 1.6rem; font-weight: 700; color: var(--pink-dark); margin-bottom: 16px; }
+.package ul { list-style: none; margin-bottom: 8px; color: var(--text-soft); }
+.package li { padding: 6px 0; border-bottom: 1px solid var(--beige); }
+.cta { text-align: center; padding: 30px 5% 70px; }
+
+/* ABOUT  */
+.about-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 60px 5% 30px;
+}
+.about-page img { width: 100%; height: 360px; object-fit: cover; border-radius: 24px; }
+.about-page p { color: var(--text-soft); margin-bottom: 14px; }
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 30px 5% 70px;
+}
+.value { background: var(--beige); border-radius: 18px; padding: 28px; text-align: center; }
+.value h3 { margin-bottom: 8px; }
+.value p { color: var(--text-soft); }
+
+/*  CONTACT  */
+.contact {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  padding: 60px 5% 70px;
+}
+form { display: grid; gap: 16px; }
+label { font-weight: 700; display: block; margin-bottom: 6px; }
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--beige);
+  border-radius: 12px;
+  font: inherit;
+  background: var(--cream);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--pink); }
+form .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; justify-self: start; }
+#form-message { color: var(--pink-dark); font-weight: 700; min-height: 1.5em; }
+.info { background: var(--beige); border-radius: 20px; padding: 32px; }
+.info h3 { margin-bottom: 12px; }
+.info p { color: var(--text-soft); margin-bottom: 14px; }
+
+@media (max-width: 760px) {
+  .packages, .values, .about-page, .contact { grid-template-columns: 1fr; }
+}
